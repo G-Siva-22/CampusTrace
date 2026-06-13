@@ -1,0 +1,13 @@
+package com.campustrace.dto.response;
+
+import java.time.LocalDateTime;
+
+public record ApiResponse<T>(boolean success, T data, String message, String error, Integer status, LocalDateTime timestamp) {
+	public static <T> ApiResponse<T> ok(T data, String message) {
+		return new ApiResponse<>(true, data, message, null, null, LocalDateTime.now());
+	}
+
+	public static ApiResponse<Object> error(String error, String message, int status) {
+		return new ApiResponse<>(false, null, message, error, status, LocalDateTime.now());
+	}
+}
